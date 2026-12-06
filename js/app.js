@@ -3,6 +3,7 @@
  */
 import { Storage } from './storage.js';
 import { Diary } from './diary.js';
+import { initDiaryDraft } from './draft.js';
 import { Mood } from './mood.js';
 import { Photo } from './photo.js';
 import { Accumulation } from './accumulation.js';
@@ -28,6 +29,7 @@ const THEMES = [
 // ─── 状態 ───────────────────────────────────────────────
 let currentScreen = 'home';
 let calMonth, calYear;
+let diaryDraft;
 
 // ─── 初期化 ─────────────────────────────────────────────
 function init() {
@@ -40,6 +42,17 @@ function init() {
   renderCalendarHeader(now);
   flipCalendarAnimation();
   loadTodayEntry();
+  diaryDraft = initDiaryDraft({
+    root: document,
+    today: () => Diary.todayStr(),
+    getEntry: (date) => Diary.get(date),
+    getPhoto: (date) => Storage.getPhoto(date),
+    getFacts: () => ({
+      mood: Mood.getMoodInfo(Mood.getSelected())?.label,
+      values: Accumulation.getValues(),
+      categories: Accumulation.getCategories(),
+    }),
+  });
   renderStreakBar();
   renderTimeTravelCard();
   maybeShowOnboarding();
@@ -412,8 +425,19 @@ async function saveDiary() {
   const dateStr = Diary.todayStr();
   const accValues = Accumulation.getValues();
 
+  // 下書きの挿入後、別のタブや日付変更による上書きを防ぐ。
+  if (diaryDraft && !diaryDraft.canSave()) {
+    showToast('記録または日付が変わりました。本文をコピーし、ページを開き直してください。', 5000);
+    return;
+  }
+
   // 日記保存
-  Diary.save(dateStr, { mood, text, accValues });
+  const saved = Diary.save(dateStr, { mood, text, accValues });
+  if (diaryDraft?.hasInserted() && !saved) {
+    showToast('下書きを保存できませんでした。本文をコピーしてから再度お試しください。', 5000);
+    return;
+  }
+  diaryDraft?.afterSave();
 
   // 積み上げ保存
   Accumulation.save(dateStr);
