@@ -104,6 +104,21 @@
             placeholder="今日はどんな一日でしたか？&#10;何を感じた？何を考えた？&#10;自由に書いてみましょう。"
           ></textarea>
 
+          <details class="diary-draft" id="diaryDraftPanel">
+            <summary id="diaryDraftToggle">今日の下書き</summary>
+            <p>気分や活動をもとに、日記の書き出しを作ります。写真は「写真を追加」から、入れたい1枚だけ。</p>
+            <label for="diaryDraftNote">今日のひとこと（任意）</label>
+            <input id="diaryDraftNote" type="text" maxlength="160" placeholder="例：帰り道の空がきれいだった">
+            <button type="button" id="diaryDraftMake">下書きを作る</button>
+            <label for="diaryDraftPreview">下書き（編集できます）</label>
+            <textarea id="diaryDraftPreview" rows="3"></textarea>
+            <div class="diary-draft-actions">
+              <button type="button" id="diaryDraftInsert" disabled>本文に入れる</button>
+              <button type="button" id="diaryDraftCancel">取り消す</button>
+            </div>
+            <p id="diaryDraftStatus" role="status"></p>
+          </details>
+
           <!-- アクションボタン -->
           <div class="action-row">
             <button class="action-btn" id="btnAddPhoto">
