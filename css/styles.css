@@ -1332,6 +1332,7 @@ body {
   color: inherit;
   background: var(--bg-card);
 }
+.diary-draft textarea { min-height: 100px; line-height: 1.5; }
 .diary-draft-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .diary-draft button {
   min-height: 44px;
