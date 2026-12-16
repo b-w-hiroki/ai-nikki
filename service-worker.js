@@ -2,13 +2,19 @@
  * service-worker.js — オフライン対応 PWA
  */
 
-const CACHE_NAME = 'ai-nikki-v3';
+const CACHE_NAME = 'ai-nikki-v4';
 const ASSETS = [
   './app.html',
   './css/styles.css',
   './css/animations.css',
   './js/app.js',
   './js/diary.js',
+  './js/draft.js',
+  './js/dataio.js',
+  './js/insights.js',
+  './js/extras.js',
+  './js/ai.js',
+  './js/cloud.js',
   './js/mood.js',
   './js/photo.js',
   './js/accumulation.js',

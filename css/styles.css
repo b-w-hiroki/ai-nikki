@@ -1300,3 +1300,50 @@ body {
   .cal-date  { font-size: 30px; }
   .daily-prompt-text { font-size: 11px; }
 }
+
+/* 今日の下書き */
+.diary-draft {
+  margin: 12px 0;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-light);
+  background: var(--bg-warm);
+  color: var(--text-primary);
+  font-size: 14px;
+}
+.diary-draft summary {
+  min-height: 44px;
+  line-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.diary-draft p { line-height: 1.5; }
+.diary-draft label { display: block; margin-top: 10px; font-weight: 700; }
+.diary-draft input, .diary-draft textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 4px 0 8px;
+  padding: 8px;
+  border: 1px solid var(--text-hint);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+  background: var(--bg-card);
+}
+.diary-draft textarea { min-height: 100px; line-height: 1.5; }
+.diary-draft-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.diary-draft button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--text-hint);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.diary-draft button:disabled { opacity: 0.5; cursor: default; }
+.diary-draft [role="status"] { margin-bottom: 8px; }
+.diary-draft [role="status"]:empty { margin: 0; }
